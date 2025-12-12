@@ -24,21 +24,12 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
-            'name' => fake()->name(),
+            'ho_ten' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
-            'password' => static::$password ??= Hash::make('password'),
-            'remember_token' => Str::random(10),
+            'mat_khau' => static::$password ??= Hash::make('password'),
+            'vai_tro' => fake()->randomElement(['admin', 'manager', 'customer']),
+            'dia_chi' => fake()->address(),
+            'so_dien_thoai' => fake()->numerify('09########'), // Format: 09xxxxxxxx
         ];
-    }
-
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
-    {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
     }
 }

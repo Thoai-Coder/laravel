@@ -15,11 +15,28 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // Tạo user mẫu
+        User::factory()->create([
+            'ho_ten' => 'Admin User',
+            'email' => 'admin@example.com',
+            'vai_tro' => 'admin',
+        ]);
 
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'ho_ten' => 'Manager User',
+            'email' => 'manager@example.com',
+            'vai_tro' => 'manager',
+        ]);
+
+        User::factory(10)->create([
+            'vai_tro' => 'customer',
+        ]);
+
+        // Seed dữ liệu khách sạn
+        $this->call([
+            LoaiPhongSeeder::class,
+            TienNghiSeeder::class,
+            PhongSeeder::class,
         ]);
     }
 }

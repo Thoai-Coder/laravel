@@ -13,14 +13,47 @@ class User extends Authenticatable
     use HasFactory, Notifiable;
 
     /**
+     * Get the password for the user.
+     *
+     * @return string
+     */
+    public function getAuthPassword()
+    {
+        return $this->mat_khau;
+    }
+
+    /**
+     * Get the name of the unique identifier for the user.
+     *
+     * @return string
+     */
+    public function getAuthIdentifierName()
+    {
+        return 'id';
+    }
+
+    /**
+     * Get the unique identifier for the user.
+     *
+     * @return mixed
+     */
+    public function getAuthIdentifier()
+    {
+        return $this->id;
+    }
+
+    /**
      * The attributes that are mass assignable.
      *
      * @var list<string>
      */
     protected $fillable = [
-        'name',
+        'ho_ten',
         'email',
-        'password',
+        'mat_khau',
+        'vai_tro',
+        'dia_chi',
+        'so_dien_thoai',
     ];
 
     /**
@@ -29,8 +62,7 @@ class User extends Authenticatable
      * @var list<string>
      */
     protected $hidden = [
-        'password',
-        'remember_token',
+        'mat_khau',
     ];
 
     /**
@@ -41,8 +73,47 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
-            'email_verified_at' => 'datetime',
-            'password' => 'hashed',
+            'mat_khau' => 'hashed',
         ];
+    }
+
+    /**
+     * Relationship: Một user có nhiều đặt phòng
+     */
+    public function datPhongs()
+    {
+        return $this->hasMany(DatPhong::class);
+    }
+
+    /**
+     * Kiểm tra có phải admin không
+     */
+    public function isAdmin()
+    {
+        return $this->vai_tro === 'admin';
+    }
+
+    /**
+     * Kiểm tra có phải manager không
+     */
+    public function isManager()
+    {
+        return $this->vai_tro === 'manager';
+    }
+
+    /**
+     * Kiểm tra có phải customer không
+     */
+    public function isCustomer()
+    {
+        return $this->vai_tro === 'customer';
+    }
+
+    /**
+     * Kiểm tra có quyền admin (admin hoặc manager)
+     */
+    public function hasAdminAccess()
+    {
+        return in_array($this->vai_tro, ['admin', 'manager']);
     }
 }
